@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruletas</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #020408;
+    overflow: hidden;
+    font-family: 'Space Grotesk', sans-serif;
+  }
+
+  /* ── FONDO BASE (más oscuro) ── */
+  .backdrop { position: fixed; inset: 0; z-index: 0; background: #020408; }
+
+  /* ── NEBULOSAS — pequeñas y rápidas, ahora 9, recorriendo TODA la pantalla ── */
+  .nebula-blob { position: absolute; top: 0; left: 0; border-radius: 40%; filter: blur(55px); }
+  .blob1 {
+    width: 30vw; height: 26vw;
+    background: radial-gradient(ellipse, rgba(243,34,6,0.42) 0%, transparent 70%);
+    animation: blobMove1 9s ease-in-out infinite, blobGlow1 3.5s ease-in-out infinite;
+  }
+  .blob2 {
+    width: 26vw; height: 32vw;
+    background: radial-gradient(ellipse, rgba(0,60,255,0.38) 0%, transparent 70%);
+    animation: blobMove2 14s ease-in-out infinite, blobGlow2 4.5s ease-in-out infinite;
+    animation-delay: -3s, -1s;
+  }
+  .blob3 {
+    width: 22vw; height: 22vw;
+    background: radial-gradient(ellipse, rgba(16,223,226,0.32) 0%, transparent 70%);
+    animation: blobMove3 19s ease-in-out infinite, blobGlow3 4s ease-in-out infinite;
+    animation-delay: -5s, -1.5s;
+  }
+  .blob4 {
+    width: 20vw; height: 20vw;
+    background: radial-gradient(ellipse, rgba(255,196,0,0.34) 0%, transparent 70%);
+    animation: blobMove4 7s ease-in-out infinite, blobGlow4 5s ease-in-out infinite;
+    animation-delay: -2s, -2s;
+  }
+  .blob5 {
+    width: 27vw; height: 20vw;
+    background: radial-gradient(ellipse, rgba(255,0,166,0.36) 0%, transparent 70%);
+    animation: blobMove5 24s ease-in-out infinite, blobGlow5 3s ease-in-out infinite;
+    animation-delay: -6s, -1.5s;
+  }
+  .blob6 {
+    width: 18vw; height: 27vw;
+    background: radial-gradient(ellipse, rgba(0,220,158,0.28) 0%, transparent 70%);
+    animation: blobMove6 11s ease-in-out infinite, blobGlow6 6s ease-in-out infinite;
+    animation-delay: -4s, -3s;
+  }
+  /* ▼▼▼ NUEVAS — mismo tratamiento, otros colores/velocidades ▼▼▼ */
+  .blob7 {
+    width: 16vw; height: 24vw;
+    background: radial-gradient(ellipse, rgba(120,60,255,0.36) 0%, transparent 70%);
+    animation: blobMove7 16s ease-in-out infinite, blobGlow1 4.2s ease-in-out infinite;
+    animation-delay: -7s, -0.5s;
+  }
+  .blob8 {
+    width: 24vw; height: 17vw;
+    background: radial-gradient(ellipse, rgba(255,120,40,0.34) 0%, transparent 70%);
+    animation: blobMove8 21s ease-in-out infinite, blobGlow4 3.8s ease-in-out infinite;
+    animation-delay: -1s, -2.5s;
+  }
+  .blob9 {
+    width: 19vw; height: 19vw;
+    background: radial-gradient(ellipse, rgba(40,200,255,0.32) 0%, transparent 70%);
+    animation: blobMove9 8s ease-in-out infinite, blobGlow3 5.2s ease-in-out infinite;
+    animation-delay: -3.5s, -1s;
+  }
+  /* ▲▲▲ FIN NUEVAS ▲▲▲ */
+
+  /* Trayectorias en vw/vh (relativas al viewport, no al propio tamaño del
+     blob) para que el recorrido cubra realmente toda la pantalla. */
+  @keyframes blobMove1 {
+    0%   { transform: translate(-5vw,-8vh); }  15% { transform: translate(70vw,4vh); }
+    30%  { transform: translate(80vw,68vh); }  50% { transform: translate(15vw,78vh); }
+    65%  { transform: translate(-8vw,38vh); }  80% { transform: translate(45vw,-6vh); }
+    100% { transform: translate(-5vw,-8vh); }
+  }
+  @keyframes blobMove2 {
+    0%   { transform: translate(75vw,2vh); }   20% { transform: translate(2vw,28vh); }
+    40%  { transform: translate(55vw,72vh); }  60% { transform: translate(82vw,46vh); }
+    80%  { transform: translate(25vw,-8vh); }  100%{ transform: translate(75vw,2vh); }
+  }
+  @keyframes blobMove3 {
+    0%   { transform: translate(35vw,80vh); }  25% { transform: translate(82vw,15vh); }
+    45%  { transform: translate(-8vw,8vh); }   70% { transform: translate(50vw,55vh); }
+    90%  { transform: translate(18vw,72vh); }  100%{ transform: translate(35vw,80vh); }
+  }
+  @keyframes blobMove4 {
+    0%   { transform: translate(82vw,72vh); }  20% { transform: translate(18vw,52vh); }
+    40%  { transform: translate(-8vw,-6vh); }  60% { transform: translate(62vw,26vh); }
+    80%  { transform: translate(76vw,-8vh); }  100%{ transform: translate(82vw,72vh); }
+  }
+  @keyframes blobMove5 {
+    0%   { transform: translate(2vw,44vh); }   18% { transform: translate(72vw,76vh); }
+    35%  { transform: translate(80vw,6vh); }   55% { transform: translate(28vw,2vh); }
+    75%  { transform: translate(-8vw,66vh); }  100%{ transform: translate(2vw,44vh); }
+  }
+  @keyframes blobMove6 {
+    0%   { transform: translate(45vw,-8vh); }  22% { transform: translate(-8vw,48vh); }
+    44%  { transform: translate(35vw,80vh); }  66% { transform: translate(78vw,52vh); }
+    88%  { transform: translate(58vw,-6vh); }  100%{ transform: translate(45vw,-8vh); }
+  }
+  @keyframes blobMove7 {
+    0%   { transform: translate(10vw,10vh); }  20% { transform: translate(60vw,-6vh); }
+    45%  { transform: translate(85vw,50vh); }  70% { transform: translate(40vw,78vh); }
+    100% { transform: translate(10vw,10vh); }
+  }
+  @keyframes blobMove8 {
+    0%   { transform: translate(85vw,20vh); }  25% { transform: translate(50vw,-8vh); }
+    50%  { transform: translate(-6vw,30vh); }  75% { transform: translate(30vw,74vh); }
+    100% { transform: translate(85vw,20vh); }
+  }
+  @keyframes blobMove9 {
+    0%   { transform: translate(20vw,74vh); }  30% { transform: translate(-6vw,20vh); }
+    60%  { transform: translate(55vw,-6vh); }  85% { transform: translate(80vw,60vh); }
+    100% { transform: translate(20vw,74vh); }
+  }
+  @keyframes blobGlow1 { 0%{filter:blur(45px) brightness(0.7);opacity:.75;} 40%{filter:blur(35px) brightness(1.5);opacity:1;} 70%{filter:blur(50px) brightness(0.6);opacity:.55;} 100%{filter:blur(45px) brightness(0.7);opacity:.75;} }
+  @keyframes blobGlow2 { 0%{filter:blur(45px) brightness(1.0);opacity:.8;} 30%{filter:blur(32px) brightness(1.7);opacity:1;} 65%{filter:blur(55px) brightness(0.5);opacity:.5;} 100%{filter:blur(45px) brightness(1.0);opacity:.8;} }
+  @keyframes blobGlow3 { 0%{filter:blur(45px) brightness(0.8);opacity:.7;} 50%{filter:blur(28px) brightness(1.8);opacity:1;} 80%{filter:blur(58px) brightness(0.5);opacity:.45;} 100%{filter:blur(45px) brightness(0.8);opacity:.7;} }
+  @keyframes blobGlow4 { 0%{filter:blur(45px) brightness(0.9);opacity:.85;} 25%{filter:blur(36px) brightness(1.4);opacity:.95;} 60%{filter:blur(48px) brightness(0.6);opacity:.55;} 100%{filter:blur(45px) brightness(0.9);opacity:.85;} }
+  @keyframes blobGlow5 { 0%{filter:blur(45px) brightness(0.7);opacity:.8;} 45%{filter:blur(30px) brightness(1.6);opacity:1;} 75%{filter:blur(52px) brightness(0.55);opacity:.5;} 100%{filter:blur(45px) brightness(0.7);opacity:.8;} }
+  @keyframes blobGlow6 { 0%{filter:blur(45px) brightness(1.1);opacity:.7;} 35%{filter:blur(34px) brightness(1.5);opacity:.95;} 70%{filter:blur(50px) brightness(0.5);opacity:.45;} 100%{filter:blur(45px) brightness(1.1);opacity:.7;} }
+
+  /* ── ESTRELLAS (JS) ── */
+  .star { position: fixed; border-radius: 50%; pointer-events: none; z-index: 1; }
+
+  /* ── FIGURAS ORBITALES — huecas, afiladas, simétricas ──
+     Cada figura vive dentro de un "ancla" fija en el centro de
+     pantalla (zero-size) para poder orbitar alrededor de un
+     punto imaginario que cruza justo por detrás del título. */
+  .orbit-anchor {
+    position: fixed;
+    left: 50%;
+    top: 50%;
+    width: 0;
+    height: 0;
+    z-index: 2; /* debajo de la card (z-index 10): pasa por detrás */
+  }
+  .orbit-shape {
+    position: absolute;
+    left: 0;
+    top: 0;
+    transform-origin: 0 0;
+  }
+  .orbit-shape svg {
+    display: block;
+    overflow: visible;
+    animation: shapeSelfSpin linear infinite;
+  }
+  @keyframes shapeSelfSpin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* ── CARD ── */
+  .card {
+    position: relative;
+    z-index: 10;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(32px) saturate(140%);
+    -webkit-backdrop-filter: blur(32px) saturate(140%);
+    border: none;
+    border-radius: 32px;
+    padding: 64px 70px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 34px;
+    min-width: 560px;
+    box-shadow:
+      0 10px 40px rgba(0,0,0,0.5),
+      0 0 60px 10px rgba(255,255,255,0.14),
+      0 0 110px 20px rgba(255,255,255,0.07);
+  }
+
+  .title {
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.95);
+    font-size: 4.2rem;
+    text-align: center;
+    line-height: 1.05;
+  }
+
+  /* ── LISTA DE RULETAS ── */
+  /* ▼▼▼ Para agregar otra ruleta, copia un <a class="entry">...</a>
+         completo y cámbiale el href y el texto ▼▼▼ */
+  .entries {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 100%;
+  }
+
+  .entry {
+    display: block;
+    text-decoration: none;
+    text-align: center;
+    font-family: 'Rajdhani', sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    font-size: 0.95rem;
+    color: #fff;
+    background: rgba(0,0,0,0.55);
+    backdrop-filter: blur(32px) saturate(140%);
+    -webkit-backdrop-filter: blur(32px) saturate(140%);
+    border: none;
+    border-radius: 999px;
+    padding: 16px 30px;
+    box-shadow:
+      0 10px 28px rgba(0,0,0,0.4),
+      inset 0 1px 1px rgba(255,255,255,0.10);
+    transition: transform 0.25s cubic-bezier(0.22,1,0.36,1), box-shadow 0.25s ease;
+  }
+  .entry:hover {
+    transform: translateY(-6px);
+    box-shadow:
+      0 18px 34px rgba(0,0,0,0.45),
+      inset 0 1px 1px rgba(255,255,255,0.18),
+      0 0 30px 6px rgba(255,255,255,0.30);
+  }
+  .entry:active { transform: translateY(0) scale(0.97); }
+  /* ▲▲▲ FIN LISTA DE RULETAS ▲▲▲ */
+
+</style>
+</head>
+<body>
+
+<div class="backdrop"></div>
+<div class="nebula-blob blob1"></div>
+<div class="nebula-blob blob2"></div>
+<div class="nebula-blob blob3"></div>
+<div class="nebula-blob blob4"></div>
+<div class="nebula-blob blob5"></div>
+<div class="nebula-blob blob6"></div>
+<div class="nebula-blob blob7"></div>
+<div class="nebula-blob blob8"></div>
+<div class="nebula-blob blob9"></div>
+<div id="starsContainer"></div>
+<div id="shapesContainer"></div>
+
+<div class="card">
+  <div class="title">Bienvenido</div>
+  <div class="entries">
+    <a class="entry" href="ruleta.html">Entrar</a>
+    <!-- Copia la línea de arriba para agregar más, por ejemplo:
+    <a class="entry" href="ruleta-premios.html">Ruleta de premios</a>
+    -->
+  </div>
+</div>
+
+<script>
+// ══════════════════════════════════════════════════════════
+// ── GENERADOR DE ESTRELLAS ──
+// Mismo sistema que la ruleta (paralaje + parpadeo individual),
+// con más capas de colores.
+// ══════════════════════════════════════════════════════════
+(function generateStars() {
+  const container = document.getElementById('starsContainer');
+  const layers = [
+    { // lejana — azul fría
+      count: 14, sizes: [3,3,4],
+      colors: ['rgba(160,180,255,0.55)','rgba(180,200,255,0.50)','rgba(140,160,255,0.60)','rgba(200,210,255,0.45)'],
+      drift: { dur:90, frames:[[0,0],[8,5],[4,12],[-5,7],[0,0]] },
+      twinkle: { dur:2.3, minOp:0.08, maxOp:1.0, blur:0.9, brightnessMin:0.5, brightnessMax:1.0 },
+    },
+    { // media — amarilla/solar
+      count: 16, sizes: [2,2],
+      colors: ['rgba(255,240,180,0.70)','rgba(255,255,200,0.65)','rgba(255,240,160,0.75)','rgba(255,255,210,0.60)'],
+      drift: { dur:55, frames:[[0,0],[18,8],[10,22],[-12,15],[0,0]] },
+      twinkle: { dur:2.0, minOp:0.10, maxOp:1.0, blur:0, brightnessMin:0.6, brightnessMax:2.3 },
+    },
+    { // cercana — roja/naranja caliente
+      count: 12, sizes: [1,1,2],
+      colors: ['rgba(255,80,60,0.80)','rgba(255,120,40,0.75)','rgba(255,60,40,0.85)','rgba(255,100,60,0.70)'],
+      drift: { dur:28, frames:[[0,0],[35,15],[20,40],[-25,28],[10,-10],[0,0]] },
+      twinkle: { dur:1.5, minOp:0.09, maxOp:1.0, blur:0, brightnessMin:0.5, brightnessMax:2.0 },
+    },
+    { // verde/turquesa — nueva variedad
+      count: 12, sizes: [2,2,3],
+      colors: ['rgba(120,255,190,0.65)','rgba(100,240,210,0.60)','rgba(150,255,170,0.55)','rgba(90,230,200,0.70)'],
+      drift: { dur:40, frames:[[0,0],[-14,10],[8,24],[16,-6],[0,0]] },
+      twinkle: { dur:1.8, minOp:0.10, maxOp:1.0, blur:0.3, brightnessMin:0.55, brightnessMax:2.0 },
+    },
+    { // violeta/magenta — nueva variedad
+      count: 12, sizes: [1,2,2],
+      colors: ['rgba(220,140,255,0.65)','rgba(255,140,220,0.60)','rgba(200,120,255,0.70)','rgba(240,160,255,0.55)'],
+      drift: { dur:65, frames:[[0,0],[12,-8],[-10,16],[6,20],[0,0]] },
+      twinkle: { dur:2.6, minOp:0.08, maxOp:1.0, blur:0.5, brightnessMin:0.5, brightnessMax:2.1 },
+    },
+  ];
+  const styleEl = document.createElement('style');
+  layers.forEach((layer, li) => {
+    const f  = layer.drift.frames;
+    const kf = f.map((pt,i) => {
+      const pct = Math.round((i/(f.length-1))*100);
+      return `${pct}%{transform:translate(${pt[0]}px,${pt[1]}px);}`;
+    }).join('');
+    styleEl.textContent += `@keyframes starDrift${li}{${kf}}`;
+  });
+  document.head.appendChild(styleEl);
+
+  layers.forEach((layer, li) => {
+    for (let i = 0; i < layer.count; i++) {
+      const el = document.createElement('div');
+      el.className = 'star';
+      el.style.left = `${(Math.random()*100).toFixed(2)}%`;
+      el.style.top  = `${(Math.random()*100).toFixed(2)}%`;
+      const size = layer.sizes[Math.floor(Math.random()*layer.sizes.length)];
+      el.style.width  = `${size}px`;
+      el.style.height = `${size}px`;
+      el.style.background = layer.colors[Math.floor(Math.random()*layer.colors.length)];
+
+      const driftDelay   = -(Math.random()*layer.drift.dur).toFixed(2);
+      const twinkleDelay = -(Math.random()*layer.twinkle.dur*4).toFixed(2);
+      const twinkleDur   = (layer.twinkle.dur*(0.8+Math.random()*0.4)).toFixed(2);
+
+      const kwName  = `tw_${li}_${i}`;
+      const blurStr = layer.twinkle.blur > 0 ? ` blur(${layer.twinkle.blur}px)` : '';
+      const kwStyle = document.createElement('style');
+      kwStyle.textContent = `@keyframes ${kwName}{
+        0%  {opacity:${layer.twinkle.maxOp};filter:${blurStr} brightness(${layer.twinkle.brightnessMax});}
+        35% {opacity:${layer.twinkle.minOp};filter:${blurStr} brightness(${layer.twinkle.brightnessMin});}
+        65% {opacity:${(layer.twinkle.maxOp*0.9).toFixed(2)};filter:${blurStr} brightness(${(layer.twinkle.brightnessMax*0.8).toFixed(1)});}
+        100%{opacity:${layer.twinkle.maxOp};filter:${blurStr} brightness(${layer.twinkle.brightnessMax});}
+      }`;
+      document.head.appendChild(kwStyle);
+      el.style.animation      = `starDrift${li} ${layer.drift.dur}s linear infinite, ${kwName} ${twinkleDur}s ease-in-out infinite`;
+      el.style.animationDelay = `${driftDelay}s, ${twinkleDelay}s`;
+      container.appendChild(el);
+    }
+  });
+})();
+
+// ══════════════════════════════════════════════════════════
+// ── FIGURAS ORBITALES ──
+// Formas huecas, pequeñas y afiladas (rombo, triángulo,
+// hexágono) que orbitan alrededor de un punto imaginario en
+// el centro de la pantalla — esa órbita cruza justo por
+// detrás del título, ya que estas figuras van en un z-index
+// menor al de la card.
+// ══════════════════════════════════════════════════════════
+(function generateOrbitShapes() {
+  const container = document.getElementById('shapesContainer');
+
+  // ── 4 órbitas de distinto diámetro (la original + 3 nuevas) ──
+  // Opacidad creciente hacia afuera y blur para que el trazo se
+  // vea difuminado, sin bordes duros.
+  const ORBIT_TIERS = [
+    { radius: 150, opacity: 0.34, blur: 1.6 },
+    { radius: 205, opacity: 0.44, blur: 1.3 },  // ← la órbita original, ahora más opaca
+    { radius: 262, opacity: 0.54, blur: 1.0 },
+    { radius: 322, opacity: 0.64, blur: 0.8 },
+  ];
+  const SHAPES_PER_TIER = 3;
+
+  // Puntos de polígonos simétricos, huecos (fill="none"), en un
+  // viewBox de 100x100 centrado en 50,50 para que quede prolijo.
+  const SHAPE_DEFS = {
+    diamond:  '50,6 94,50 50,94 6,50',
+    triangle: '50,8 92,88 8,88',
+    hexagon:  '50,4 92,27 92,73 50,96 8,73 8,27',
+  };
+  const shapeTypes = Object.keys(SHAPE_DEFS);
+
+  let shapeIndex = 0;
+  ORBIT_TIERS.forEach((tier, tierIdx) => {
+    for (let j = 0; j < SHAPES_PER_TIER; j++) {
+      const i = shapeIndex++;
+      const type = shapeTypes[i % shapeTypes.length];
+      const size = 12 + Math.random() * 12;                 // pequeñas: 12–24px
+      const radius = tier.radius + (Math.random() - 0.5) * 16; // leve variación dentro de su propia órbita
+      const startAngle = (360 / SHAPES_PER_TIER) * j + Math.random() * 14 + tierIdx * 20; // repartidas por órbita
+      const orbitDur = 18 + tierIdx * 8 + Math.random() * 10;  // órbitas más grandes, algo más lentas
+      const orbitDelay = -(Math.random() * orbitDur);
+      const selfSpinDur = 6 + Math.random() * 8;               // rotación propia lenta, independiente de la órbita
+
+      // Ancla fija en el centro de pantalla
+      const anchor = document.createElement('div');
+      anchor.className = 'orbit-anchor';
+
+      // Keyframe de órbita único para esta figura (mismo radio en 0% y 100%,
+      // solo cambia el ángulo — traza un círculo perfecto alrededor del ancla)
+      const kwName = `orbit_${i}`;
+      const kwStyle = document.createElement('style');
+      kwStyle.textContent = `
+@keyframes ${kwName} {
+  0%   { transform: rotate(${startAngle}deg) translateX(${radius}px); }
+  100% { transform: rotate(${startAngle + 360}deg) translateX(${radius}px); }
+}`;
+      document.head.appendChild(kwStyle);
+
+      const shapeWrap = document.createElement('div');
+      shapeWrap.className = 'orbit-shape';
+      shapeWrap.style.animation = `${kwName} ${orbitDur}s linear infinite`;
+      shapeWrap.style.animationDelay = `${orbitDelay}s`;
+
+      const svgNS = 'http://www.w3.org/2000/svg';
+      const svg = document.createElementNS(svgNS, 'svg');
+      svg.setAttribute('width', size);
+      svg.setAttribute('height', size);
+      svg.setAttribute('viewBox', '0 0 100 100');
+      svg.style.animationDuration = `${selfSpinDur}s`;
+      svg.style.transformOrigin = '50% 50%';
+      svg.style.filter = `blur(${tier.blur}px)`; // bordes difuminados, no nítidos
+
+      const poly = document.createElementNS(svgNS, 'polygon');
+      poly.setAttribute('points', SHAPE_DEFS[type]);
+      poly.setAttribute('fill', 'none');
+      poly.setAttribute('stroke', `rgba(255,255,255,${tier.opacity})`);
+      poly.setAttribute('stroke-width', '2.4');
+
+      svg.appendChild(poly);
+      shapeWrap.appendChild(svg);
+      anchor.appendChild(shapeWrap);
+      container.appendChild(anchor);
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
