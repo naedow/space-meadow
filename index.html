@@ -137,10 +137,6 @@
   /* ── ESTRELLAS (JS) ── */
   .star { position: fixed; border-radius: 50%; pointer-events: none; z-index: 1; }
 
-  /* ── FIGURAS ORBITALES — huecas, afiladas, simétricas ──
-     Cada figura vive dentro de un "ancla" fija en el centro de
-     pantalla (zero-size) para poder orbitar alrededor de un
-     punto imaginario que cruza justo por detrás del título. */
   .orbit-anchor {
     position: fixed;
     left: 50%;
@@ -196,9 +192,6 @@
     line-height: 1.05;
   }
 
-  /* ── LISTA DE RULETAS ── */
-  /* ▼▼▼ Para agregar otra ruleta, copia un <a class="entry">...</a>
-         completo y cámbiale el href y el texto ▼▼▼ */
   .entries {
     display: flex;
     flex-direction: column;
@@ -257,19 +250,12 @@
 <div class="card">
   <div class="title">Bienvenido</div>
   <div class="entries">
-    <a class="entry" href="ruleta.html">Entrar</a>
-    <!-- Copia la línea de arriba para agregar más, por ejemplo:
-    <a class="entry" href="ruleta-premios.html">Ruleta de premios</a>
-    -->
+    <a class="entry" href="space-roulette.html">Entrar</a>
   </div>
 </div>
 
 <script>
-// ══════════════════════════════════════════════════════════
-// ── GENERADOR DE ESTRELLAS ──
-// Mismo sistema que la ruleta (paralaje + parpadeo individual),
-// con más capas de colores.
-// ══════════════════════════════════════════════════════════
+
 (function generateStars() {
   const container = document.getElementById('starsContainer');
   const layers = [
@@ -347,20 +333,8 @@
   });
 })();
 
-// ══════════════════════════════════════════════════════════
-// ── FIGURAS ORBITALES ──
-// Formas huecas, pequeñas y afiladas (rombo, triángulo,
-// hexágono) que orbitan alrededor de un punto imaginario en
-// el centro de la pantalla — esa órbita cruza justo por
-// detrás del título, ya que estas figuras van en un z-index
-// menor al de la card.
-// ══════════════════════════════════════════════════════════
 (function generateOrbitShapes() {
   const container = document.getElementById('shapesContainer');
-
-  // ── 4 órbitas de distinto diámetro (la original + 3 nuevas) ──
-  // Opacidad creciente hacia afuera y blur para que el trazo se
-  // vea difuminado, sin bordes duros.
   const ORBIT_TIERS = [
     { radius: 150, opacity: 0.34, blur: 1.6 },
     { radius: 205, opacity: 0.44, blur: 1.3 },  // ← la órbita original, ahora más opaca
@@ -368,9 +342,6 @@
     { radius: 322, opacity: 0.64, blur: 0.8 },
   ];
   const SHAPES_PER_TIER = 3;
-
-  // Puntos de polígonos simétricos, huecos (fill="none"), en un
-  // viewBox de 100x100 centrado en 50,50 para que quede prolijo.
   const SHAPE_DEFS = {
     diamond:  '50,6 94,50 50,94 6,50',
     triangle: '50,8 92,88 8,88',
@@ -389,13 +360,8 @@
       const orbitDur = 18 + tierIdx * 8 + Math.random() * 10;  // órbitas más grandes, algo más lentas
       const orbitDelay = -(Math.random() * orbitDur);
       const selfSpinDur = 6 + Math.random() * 8;               // rotación propia lenta, independiente de la órbita
-
-      // Ancla fija en el centro de pantalla
       const anchor = document.createElement('div');
       anchor.className = 'orbit-anchor';
-
-      // Keyframe de órbita único para esta figura (mismo radio en 0% y 100%,
-      // solo cambia el ángulo — traza un círculo perfecto alrededor del ancla)
       const kwName = `orbit_${i}`;
       const kwStyle = document.createElement('style');
       kwStyle.textContent = `
